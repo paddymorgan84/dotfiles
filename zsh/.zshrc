@@ -65,6 +65,9 @@ ZSH_THEME="paddy"
 
 # Brew
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+# brew shellenv exports FPATH, which bakes the versioned Cellar/zsh/<ver> path into
+# the environment; child shells then break after a zsh upgrade. Keep it unexported.
+typeset +x FPATH
 
 # Which plugins would you like to load?
 # Standard plugins can be found in ~/.oh-my-zsh/plugins/*
